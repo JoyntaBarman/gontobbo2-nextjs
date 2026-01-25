@@ -6,14 +6,12 @@ import {Button} from "primereact/button";
 import {InputTextarea} from "primereact/inputtextarea";
 import {SelectButton, SelectButtonChangeEvent} from "primereact/selectbutton";
 import {InputText} from "primereact/inputtext";
-// import {showToast} from "@/lib/helper";
 import {InputNumber} from "primereact/inputnumber";
 import {useGlobalContext} from "@/provider/context/globalContext";
 import {DropdownType} from "@/types/global";
 import {Dropdown} from "primereact/dropdown";
 import {Chips, ChipsChangeEvent} from "primereact/chips";
 import {Toast} from "primereact/toast";
-import {alphabets, showToasttt} from "@/lib/helper";
 
 
 const initialMcqState = {
@@ -33,10 +31,6 @@ const initialMcqState = {
     source: '',
 };
 
-interface JustifyOption {
-    icon: string;
-    value: string;
-}
 
 const CreateMCQ = () => {
     const toast = useRef<Toast>(null);

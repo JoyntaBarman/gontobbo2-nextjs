@@ -3,17 +3,18 @@ import {ObjectId} from "mongodb";
 import {getRoleNameById, isSuperAdmin} from "@/lib/helper";
 import {User} from "@/service/db/db.collections";
 import {getServerSession} from "next-auth";
-import {authOptions} from "@/app/api/auth/[...nextauth]/route";
+// import {authOptions} from "@/app/api/auth/[...nextauth]/route";
 import {Session} from 'next-auth'
+import {authOptions} from "@/service/auth/provider.auth";
 
 
 
-export async function PUT(req: NextRequest, {params}: { params: { id: string } }) {
+export async function PUT(req: NextRequest,  context: { params: Promise<{ id: string }> }) {
     try {
 
         const body = await req.json();
         const {role_id} = body; // example: { "role": "admin" }
-        const {id} = params;
+        const {id} = await context?.params;
 
         const session: Session | null = await getServerSession(authOptions);
 

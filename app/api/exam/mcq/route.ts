@@ -1,7 +1,8 @@
 import {NextRequest, NextResponse} from "next/server";
 import {getServerSession} from "next-auth";
-import {authOptions} from "@/app/api/auth/[...nextauth]/route";
+// import {authOptions} from "@/app/api/auth/[...nextauth]/route";
 import {Exam, MCQ} from "@/service/db/db.collections";
+import {authOptions} from "@/service/auth/provider.auth";
 
 export const GET = async (req: NextRequest) => {
     try {

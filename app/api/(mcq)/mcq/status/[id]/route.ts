@@ -2,9 +2,9 @@ import {NextRequest, NextResponse} from "next/server";
 import {ObjectId} from "mongodb";
 import {MCQ} from "@/service/db/db.collections";
 
-export async function PATCH(req: NextRequest, {params}: { params: { id: string } }) {
+export async function PATCH(req: NextRequest, context: { params: Promise<{ id: string }> }) {
     try {
-        const {id} = params;
+        const {id} = await context?.params;
         const body = await req.json();
         const {status} = body;
 

@@ -1,16 +1,17 @@
 import {NextRequest, NextResponse} from "next/server";
 import {getServerSession, Session} from "next-auth";
-import {authOptions} from "@/app/api/auth/[...nextauth]/route";
+// import {authOptions} from "@/app/api/auth/[...nextauth]/route";
 import {MCQSchema} from "@/schema/mcq.schema";
 import {MCQ} from "@/service/db/db.collections";
 import {ObjectId} from "mongodb";
 import {getUserId, isSuperAdmin} from "@/lib/helper";
+import {authOptions} from "@/service/auth/provider.auth";
 
-export async function PUT(req: NextRequest, {params}: { params: { id: string } }) {
+export async function PUT(req: NextRequest,   context: { params: Promise<{ id: string }> }) {
     try {
 
         const body = await req.json();
-        const {id} = params;
+        const {id} = await context?.params;
 
         const session: Session | null = await getServerSession(authOptions);
 
@@ -89,9 +90,9 @@ export async function PUT(req: NextRequest, {params}: { params: { id: string } }
     }
 }
 
-export async function DELETE(req: NextRequest, {params}: { params: { id: string } }) {
+export async function DELETE(req: NextRequest, context: { params: Promise<{ id: string }> }) {
     try {
-        const {id} = params;
+        const {id} = await context?.params;
 
         const session: Session | null = await getServerSession(authOptions);
 

@@ -4,6 +4,7 @@ import styles from "../page.module.css";
 import {signIn, signOut, useSession} from "next-auth/react";
 import {isActionPermitted} from "@/lib/auth.permission";
 import Hero from "@/components/Hero";
+import {Button} from "primereact/button";
 
 export default function Home() {
     const {data: session} = useSession();
@@ -15,6 +16,7 @@ export default function Home() {
         return (
             <>
                 <Hero/>
+                <Button onClick={() => {signOut({callbackUrl: '/mcq'}).then((data) => {console.log(data)})}}>Sign Out</Button>
                 {/*Signed in as {session?.user?.email} <br/>*/}
                 {/*<button onClick={() => signOut()}>Sign out</button>*/}
                 {/*{actionAllowed ? 'Allowed' : 'Not allowed'}*/}

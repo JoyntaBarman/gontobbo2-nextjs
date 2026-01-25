@@ -1,6 +1,5 @@
 import {rolePermissions} from "@/service/rbac/roles";
 import {PermissionType, UserRole} from "@/types/next-auth";
-import {Permission} from "@/service/rbac/permissions";
 import {NextRequest} from "next/server";
 
 export const isActionPermitted = (role: UserRole, action: PermissionType) => {

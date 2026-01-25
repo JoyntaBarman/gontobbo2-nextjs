@@ -3,8 +3,9 @@ import {MCQSchema} from "@/schema/mcq.schema";
 import {z} from "zod";
 import {MCQ, User} from "@/service/db/db.collections";
 import {getServerSession, Session} from "next-auth";
-import {authOptions} from "@/app/api/auth/[...nextauth]/route";
+// import {authOptions} from "@/app/api/auth/[...nextauth]/route";
 import {getUserId} from "@/lib/helper";
+import {authOptions} from "@/service/auth/provider.auth";
 
 export const GET = async (req: NextRequest) => {
 

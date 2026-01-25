@@ -7,8 +7,8 @@ import {Paginator, PaginatorPageChangeEvent} from "primereact/paginator";
 
 const McqPage = () => {
     const [first, setFirst] = useState<number>(0);
-    const [rows, setRows] = useState<number>(10);
-    const {data: mcqs, loading} = useFetch(`/api/mcq/public?page=${first}&limit=${rows}`, [first])
+    const [rows, setRows] = useState<number>(20);
+    const {data: mcqs, loading, totalData} = useFetch(`/api/mcq/public?page=${first}&limit=${rows}`, [first])
 
     const onPageChange = (event: PaginatorPageChangeEvent) => {
         setFirst(event.first);
@@ -27,12 +27,14 @@ const McqPage = () => {
 
     return (
         <div>
-            <div className={'grid'}>
+            <div className={'lg:grid'}>
                 {
                     mcqs?.map((mcq: any, index: number) => <McqCard key={index} mcq={mcq}/>)
                 }
             </div>
-            <Paginator className={'bg-transparent border-none'} first={first} rows={rows} totalRecords={120} onPageChange={onPageChange} />
+            {
+                totalData > rows && <Paginator className={'bg-transparent border-none'} first={first} rows={rows} totalRecords={120} onPageChange={onPageChange} />
+            }
         </div>
 
     );

@@ -24,7 +24,7 @@ const AppMenuitem = (props: AppMenuItemProps) => {
     };
 
     useEffect(() => {
-        onRouteChange(pathname);
+        onRouteChange(pathname || '');
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [pathname, searchParams]);
 
